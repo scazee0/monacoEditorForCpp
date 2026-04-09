@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>C++ Web IDE (Monaco + Snippets)</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #1e1e1e;
+        display: flex;
+        height: 100vh;
+        font-family: monospace;
+    }
+
+    #editor {
+        width: 70%;
+        height: 100%;
+    }
+
+    #panel {
+        width: 30%;
+        background: #252526;
+        color: #ddd;
+        padding: 10px;
+        overflow: auto;
+        border-left: 2px solid #333;
+    }
+
+    textarea {
+        width: 100%;
+        height: 200px;
+        background: #1e1e1e;
+        color: #9cdcfe;
+        border: 1px solid #333;
+        padding: 10px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 6px 10px;
+        background: #0e639c;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="editor"></div>
+
+<div id="panel">
+    <h3>Snippets (JSON)</h3>
+
+    <textarea id="snippetInput">
+{
+  "forloop": {
+    "prefix": "for",
+    "body": [
+      "for(int i = 0; i < ${1:n}; i++) {",
+      "    ${2:// code}",
+      "}"
+    ]
+  },
+  "main": {
+    "prefix": "main",
+    "body": [
+      "#include <iostream>",
+      "#include <string>",
+      "#include <vector>",   
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    ${1:// code}",
+      "    return 0;",
+      "}"
+    ]
+  },
+"cout": {
+    "prefix": "cout",
+    "body": [
+      "cout << ${1:var} << endl;"
+    ]
+  },
+"void": {
+    "prefix": "void",
+    "body": [
+      "void ${1:name} (${2:inputs}){",
+      "    ${3:};       ",
+      "};"   
+    ]
+  }
+}
+   
+    </textarea>
+
+    <button onclick="loadSnippets()">Load Snippets</button>
+</div>
+
+<!-- Monaco Editor CDN -->
+<script src="https://unpkg.com/monaco-editor@0.45.0/min/vs/loader.js"></script>
+
+<script>
+require.config({ paths: { vs: 'https://unpkg.com/monaco-editor@0.45.0/min/vs' }});
+
+let editor;
+let snippetDisposables = [];
+
+require(['vs/editor/editor.main'], function () {
+
+    editor = monaco.editor.create(document.getElementById('editor'), {
+        value: `#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+int main() {
+    
+    return 0;
+}`,
+        language: 'cpp',
+        theme: 'vs-dark',
+        automaticLayout: true
+    });
+
+});
+
+function loadSnippets() {
+    try {
+        const json = JSON.parse(document.getElementById("snippetInput").value);
+
+        // Clear old snippets
+        snippetDisposables.forEach(d => d.dispose());
+        snippetDisposables = [];
+
+        Object.keys(json).forEach(key => {
+            let snip = json[key];
+
+            let disposable = monaco.languages.registerCompletionItemProvider('cpp', {
+                provideCompletionItems: function () {
+                    return {
+                        suggestions: [{
+                            label: snip.prefix,
+                            kind: monaco.languages.CompletionItemKind.Snippet,
+                            insertText: snip.body.join('\n'),
+                            insertTextRules:
+                                monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+                            documentation: key
+                        }]
+                    };
+                }
+            });
+
+            snippetDisposables.push(disposable);
+        });
+
+        alert("Snippets loaded!");
+    } catch (e) {
+        alert("Invalid JSON");
+    }
+}
+</script>
+
+</body>
+</html>
