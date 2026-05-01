@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Texas Top Roofers | Call Script & Objection Handler</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9f0f5 0%, #dce3e9 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      color: #1a2c3e;
+    }
+
+    /* main container */
+    .script-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* header */
+    .header {
+      background: #0b3b3f;
+      background-image: radial-gradient(circle at 10% 20%, #0f4c52, #06292e);
+      padding: 1.6rem 2rem;
+      color: white;
+      border-bottom: 4px solid #f4b942;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 span {
+      background: #f4b942;
+      color: #0b3b3f;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 60px;
+      letter-spacing: 0;
+    }
+
+    .header p {
+      margin-top: 10px;
+      opacity: 0.85;
+      font-size: 1rem;
+    }
+
+    /* main content */
+    .content {
+      padding: 1.8rem 2rem 2.2rem;
+    }
+
+    /* script card sections */
+    .script-step {
+      background: #fefcf7;
+      border-left: 6px solid #f4b942;
+      border-radius: 1.2rem;
+      margin-bottom: 1.8rem;
+      padding: 1.2rem 1.6rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: 0.1s linear;
+    }
+
+    .script-step:hover {
+      background: #fffaf2;
+      border-left-color: #d8921a;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #c47b1a;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed #ffe0b5;
+      padding-bottom: 6px;
+    }
+
+    .step-title i {
+      font-size: 1.2rem;
+    }
+
+    .dialogue-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #1f3b45;
+      margin-bottom: 0.5rem;
+    }
+
+    .dialogue-text strong {
+      color: #0b5e6b;
+      font-weight: 600;
+    }
+
+    .note {
+      background: #eef2fa;
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #2c5a6e;
+      border-left: 3px solid #4d9faf;
+    }
+
+    .inline-code {
+      background: #f2e8da;
+      font-family: monospace;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .objection-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .objection-card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1rem 1.3rem;
+      border: 1px solid #e6d9c8;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .objection-title {
+      font-weight: 800;
+      font-size: 1rem;
+      background: #f2e3d0;
+      display: inline-block;
+      padding: 0.2rem 0.9rem;
+      border-radius: 20px;
+      color: #8b5a2b;
+      margin-bottom: 0.6rem;
+    }
+
+    .obj-ack {
+      font-weight: 600;
+      color: #2c6e49;
+      margin-top: 0.5rem;
+    }
+
+    .obj-address {
+      font-weight: 600;
+      color: #b4570e;
+      margin-top: 0.3rem;
+    }
+
+    .obj-ask {
+      font-weight: 600;
+      color: #1e6f5c;
+      margin-top: 0.3rem;
+    }
+
+    hr {
+      margin: 1.5rem 0 0.5rem;
+      border: 1px solid #ede3d4;
+    }
+
+    .footer-note {
+      background: #f6f2eb;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.5rem;
+      margin-top: 1.2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4a6272;
+    }
+
+    @media (max-width: 650px) {
+      .content {
+        padding: 1rem;
+      }
+      .script-step {
+        padding: 1rem;
+      }
+      .header h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="script-container">
+  <div class="header">
+    <h1>
+      🏠 Texas Top Roofers 
+      <span>Call Guide</span>
+    </h1>
+    <p>Friendly, professional script flow & objection handling — ready to use</p>
+  </div>
+
+  <div class="content">
+    <!-- INTRO & INITIAL QUESTIONS -->
+    <div class="script-step">
+      <div class="step-title">📞 1. Opening & roof age check</div>
+      <div class="dialogue-text"><strong>Hey Name!</strong> Thank you for returning the call…</div>
+      <div class="dialogue-text">This is <strong>Omar</strong> with <strong>Texas Top Roofers</strong>. We’re reaching out earlier because we are going to be near <strong>(street name)</strong> this week and… I just wanted to know if your rooftop was <strong>9 years old</strong> like most of the area or if it was much older than that?</div>
+      <div class="dialogue-text"><strong>Ok, and have you had the roof looked at within a year or two?</strong></div>
+      <div class="note">✅ If YES: <em>"Ok, were they able to notice anything unusual like leaks, stains or shingles missing?"</em></div>
+      <div class="note">📌 If asked "Where are you calling from?" → Respond: <strong>(State Top Roofers)</strong> …(like the top of your home)</div>
+    </div>
+
+    <!-- FREE COURTESY INSPECTION -->
+    <div class="script-step">
+      <div class="step-title">🛠️ 2. Free Courtesy Inspection</div>
+      <div class="dialogue-text">So what we do is quite simple, since we are already working on a couple of homes in the area…</div>
+      <div class="dialogue-text">We are doing a <strong>Free Courtesy Inspection</strong> (<em>meaning there is no cost to the visit</em>). We do a full inspection, take pictures and videos to report what we find so that you can know the condition of your roof and how much life expectancy it has, and then we move on to the next home.</div>
+      <div class="dialogue-text"><strong>You do mention your roof is at least (age) years old? Ok and that's a shingles roof right?</strong></div>
+      <div class="dialogue-text">So we take around <strong>30 minutes per roof</strong> and provide you with all the details towards the end in case you have any questions.</div>
+    </div>
+
+    <!-- SCHEDULING -->
+    <div class="script-step">
+      <div class="step-title">📅 3. Scheduling the visit</div>
+      <div class="dialogue-text">I'm looking at the calendar for this week and… it seems we have availability <strong>(tomorrow)</strong> OR <strong>(Thursday)</strong>. Is it normally better for you in the morning or in the afternoons usually?</div>
+      <div class="dialogue-text"><strong>Ok (tomorrow Wednesday) in the (morning) I have…</strong> <em>(provide 3 different time options and have them pick)</em>. What works best for you and your spouse?</div>
+      <div class="dialogue-text"><strong>Ok and just to make sure I am speaking to the right person: you are (full name) on (address)?</strong></div>
+    </div>
+
+    <!-- WRAP-UP & QUALIFICATION -->
+    <div class="script-step">
+      <div class="step-title">✅ 4. Wrap-up questions & insurance</div>
+      <div class="dialogue-text"><strong>Awesome!!</strong> So to wrap up here: you're not in contract with any roofer at the time, right?<br>Any strict HOA rules in the area?</div>
+      <div class="dialogue-text">Now in case of there being any damages, are you guys looking to pursue going insurance or would you guys consider out of pocket or possibly financing?</div>
+      <div class="note">💡 If going the insurance route: <em>"Ok so the home is insured right? Do you remember the insurance name?"</em></div>
+      <div class="dialogue-text"><strong>Cool, so we will see you on (date and time). You have a great rest of your day!!!</strong> 🌟</div>
+    </div>
+
+    <!-- COMMON OBJECTIONS (full) -->
+    <div class="script-step">
+      <div class="step-title">🚧 5. Common objections — quick responses</div>
+      <div class="objection-grid">
+        
+        <!-- objection 1 -->
+        <div class="objection-card">
+          <div class="objection-title">🗣️ “I’m not interested / I’m not looking to replace my roof.”</div>
+          <div class="obj-ack">✔️ ACKNOWLEDGE: <em>“Totally understand — most homeowners aren’t thinking about their roof unless there’s a problem.”</em></div>
+          <div class="obj-address">🎯 ADDRESS: <em>“The reason we’re stopping by is because recent storms caused damage in this area, and many homeowners qualify through insurance without paying out of pocket. We’re just offering a free inspection so you know where you stand.”</em></div>
+          <div class="obj-ask">❓ ASK: <em>“Would you say your roof is at least 9 years of age or is it older?”</em></div>
+        </div>
+        
+        <!-- objection 2 -->
+        <div class="objection-card">
+          <div class="objection-title">💰 “I can’t afford a new roof.”</div>
+          <div class="obj-ack">✔️ ACKNOWLEDGE: <em>“I completely get that — a roof is a big expense.”</em></div>
+          <div class="obj-address">🎯 ADDRESS: <em>“That’s actually why most homeowners go through insurance. If there’s storm damage, insurance typically covers the replacement, and you’re only responsible for your deductible.”</em></div>
+          <div class="obj-ask">❓ ASK: <em>“Would it make sense to at least check if insurance might cover it before ruling it out?”</em></div>
+        </div>
+
+        <!-- objection 3 -->
+        <div class="objection-card">
+          <div class="objection-title">🤝 “I already have a roofer / I need to think about it.”</div>
+          <div class="obj-ack">✔️ ACKNOWLEDGE: <em>“That makes sense — you definitely want to feel comfortable with who works on your home.”</em></div>
+          <div class="obj-address">🎯 ADDRESS: <em>“What many homeowners do is get a second inspection just to make sure nothing was missed. Different contractors often find different levels of damage.”</em></div>
+          <div class="obj-ask">❓ ASK: <em>“Would you be open to a second opinion so you can make the best decision?”</em></div>
+        </div>
+      </div>
+      <div class="note" style="margin-top: 12px;">📢 Pro tip: Always stay empathetic, pivot back to the free inspection & insurance coverage.</div>
+    </div>
+
+    <!-- quick recap & notes -->
+    <div class="footer-note">
+      🧾 <strong>Quick reference:</strong> Always confirm roof age (≈9 years) → free inspection → offer 3 time slots → insurance/financing conversation → handle objections with acknowledge → address → ask. <br>
+      📍 Texas Top Roofers | “Like the top of your home”
+    </div>
+  </div>
+</div>
+</body>
+</html>

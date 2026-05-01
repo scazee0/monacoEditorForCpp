@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Texas Top Roofers | Call Assistant Pro (Keyboard Shortcuts)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ========= STICKY TOP NAVBAR ========= */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #0b3b3f;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            padding: 0.6rem 1.5rem;
+            backdrop-filter: blur(0px);
+            border-bottom: 3px solid #f4b942;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .logo-area span {
+            background: #f4b942;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #0b3b3f;
+        }
+
+        .shortcut-hint {
+            background: rgba(255,255,240,0.15);
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #f4b942;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-btn kbd {
+            background: #1e1e2a;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #f4b942;
+            margin-left: 4px;
+        }
+
+        .nav-btn:hover {
+            background: #f4b942;
+            color: #0b3b3f;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:hover kbd {
+            color: #0b3b3f;
+            background: white;
+        }
+
+        .nav-btn.obj {
+            background: rgba(224, 157, 62, 0.3);
+            border-left: 2px solid #f4b942;
+        }
+
+        .nav-btn.obj:hover {
+            background: #e09d3e;
+            color: #1e2a2e;
+        }
+
+        /* ========= MAIN LAYOUT: SIDEBAR + CONTENT ========= */
+        .main-layout {
+            max-width: 1600px;
+            margin: 24px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        /* LEFT SIDEBAR - checklists & extra */
+        .sidebar {
+            flex: 1.1;
+            min-width: 260px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem 1.2rem;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+            transition: all 0.2s;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5d6e7a;
+            margin: 0 0 0.8rem 0;
+            border-left: 4px solid #f4b942;
+            padding-left: 12px;
+        }
+
+        .checklist-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checklist-btn {
+            background: white;
+            border: 1px solid #e2dcd5;
+            border-radius: 60px;
+            padding: 10px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1f3e48;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .checklist-btn:hover {
+            background: #fef5e7;
+            border-color: #f4b942;
+            transform: translateX(5px);
+        }
+
+        .extra-btn {
+            border-left: 4px solid #2f9b7a;
+        }
+
+        .insurance-btn {
+            border-left: 4px solid #3c7e9c;
+        }
+
+        /* RIGHT PANEL - script display */
+        .display-panel {
+            flex: 2.5;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 70vh;
+        }
+
+        .display-header {
+            background: #0b3b3f;
+            padding: 1rem 1.8rem;
+            color: white;
+            border-bottom: 3px solid #f4b942;
+        }
+
+        .display-header h2 {
+            font-weight: 600;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .shortcuts-bar {
+            background: #e9ecef;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #2c3e50;
+        }
+
+        .script-area {
+            padding: 2rem;
+            background: #fefcf8;
+            flex: 1;
+            min-height: 500px;
+            overflow-y: auto;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #1e2f3a;
+        }
+
+        .script-content {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .script-content strong {
+            color: #c47b1a;
+            font-weight: 700;
+        }
+
+        .script-content em {
+            color: #2c7a6e;
+            font-style: italic;
+        }
+
+        .keyboard-tip {
+            background: #eef2fa;
+            border-radius: 28px;
+            padding: 8px 18px;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        @media (max-width: 950px) {
+            .sticky-nav .nav-buttons {
+                justify-content: center;
+                margin-top: 8px;
+            }
+            .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- STICKY TOP NAVBAR with keyboard shortcut hints -->
+<div class="sticky-nav">
+    <div class="nav-container">
+        <div class="logo-area">
+            🏠 Texas Top Roofers <span>Keyboard Pro</span>
+            <div class="shortcut-hint">⚡ Ctrl + number</div>
+        </div>
+        <div class="nav-buttons">
+            <!-- Core script buttons with visible shortcut hints -->
+            <button class="nav-btn" data-script="intro" data-shortcut="ctrl+1">
+                📞 Intro <kbd>Ctrl+1</kbd>
+            </button>
+            <button class="nav-btn" data-script="freeInspection" data-shortcut="ctrl+2">
+                🛠️ Free Inspection <kbd>Ctrl+2</kbd>
+            </button>
+            <button class="nav-btn" data-script="scheduling" data-shortcut="ctrl+3">
+                📅 Scheduling <kbd>Ctrl+3</kbd>
+            </button>
+            <button class="nav-btn" data-script="wrapup" data-shortcut="ctrl+4">
+                ✅ Wrap-up <kbd>Ctrl+4</kbd>
+            </button>
+            
+            <!-- Objection buttons with F-keys shortcuts -->
+            <button class="nav-btn obj" data-script="objNotInterested" data-shortcut="f1">
+                🚫 Not interested <kbd>F1</kbd>
+            </button>
+            <button class="nav-btn obj" data-script="objCantAfford" data-shortcut="f2">
+                💰 Can't afford <kbd>F2</kbd>
+            </button>
+            <button class="nav-btn obj" data-script="objHaveRoofer" data-shortcut="f3">
+                🤝 Have roofer/think <kbd>F3</kbd>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT: SIDEBAR (checklists & extras) + DISPLAY PANEL -->
+<div class="main-layout">
+    <!-- LEFT SIDEBAR: confirmation checklists + extra phrases -->
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">✔️ CONFIRMATION CHECKLIST</div>
+            <div class="checklist-group">
+                <button class="checklist-btn" data-script="checkAge">
+                    🔍 Roof Age Check (9 years?)
+                </button>
+                <button class="checklist-btn" data-script="checkDamage">
+                    💧 Leaks, stains, missing shingles?
+                </button>
+                <button class="checklist-btn" data-script="shinglesConfirm">
+                    🏠 Shingles roof confirmation
+                </button>
+                <button class="checklist-btn" data-script="contractHOA">
+                    📄 No contract? HOA rules?
+                </button>
+                <button class="checklist-btn" data-script="insuranceFinancing">
+                    🏦 Insurance / Out of pocket / Financing
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">📋 EXTRA PHRASES & SCRIPTS</div>
+            <div class="checklist-group">
+                <button class="checklist-btn extra-btn" data-script="whereCalling">
+                    📍 "Where are you calling from?"
+                </button>
+                <button class="checklist-btn extra-btn" data-script="insuranceName">
+                    📇 Ask for insurance name
+                </button>
+                <button class="checklist-btn extra-btn" data-script="fullNameAddress">
+                    🆔 Confirm name & address
+                </button>
+                <button class="checklist-btn extra-btn" data-script="fullScriptReference">
+                    📜 Quick Full Script Overview
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">⌨️ ACTIVE SHORTCUTS</div>
+            <div class="keyboard-tip">
+                🎯 <strong>Ctrl+1</strong> → Intro & Opening<br>
+                🎯 <strong>Ctrl+2</strong> → Free Inspection<br>
+                🎯 <strong>Ctrl+3</strong> → Scheduling<br>
+                🎯 <strong>Ctrl+4</strong> → Wrap-up & Insurance<br>
+                🎯 <strong>F1</strong> → Objection #1 (Not interested)<br>
+                🎯 <strong>F2</strong> → Objection #2 (Can't afford)<br>
+                🎯 <strong>F3</strong> → Objection #3 (Have roofer/think)<br><br>
+                💡 <em>Click any button or use shortcuts!</em>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT MAIN DISPLAY PANEL -->
+    <div class="display-panel">
+        <div class="display-header">
+            <h2>
+                🎙️ Live Script Reader
+                <span class="shortcuts-bar">⌨️ Shortcuts active: Ctrl+1..4 , F1..F3</span>
+            </h2>
+        </div>
+        <div class="script-area" id="scriptDisplay">
+            <div class="script-content" id="scriptText">
+                👋 <strong>Welcome, roofing specialist!</strong><br><br>
+                ✅ <strong>Keyboard shortcuts are ready:</strong><br>
+                • <kbd>Ctrl+1</kbd> → Intro / Opening Call<br>
+                • <kbd>Ctrl+2</kbd> → Free Courtesy Inspection<br>
+                • <kbd>Ctrl+3</kbd> → Scheduling & Time Options<br>
+                • <kbd>Ctrl+4</kbd> → Wrap-up & Insurance Questions<br>
+                • <kbd>F1</kbd> → Objection: "Not interested"<br>
+                • <kbd>F2</kbd> → Objection: "Can't afford"<br>
+                • <kbd>F3</kbd> → Objection: "Already have roofer / need to think"<br><br>
+                📌 <strong>How to use:</strong><br>
+                Press any shortcut during your call → the script appears instantly.<br>
+                You can also click buttons in the navbar (top) or sidebar (checklists).<br><br>
+                🧾 <strong>Start with Ctrl+1</strong> → then Ctrl+2 → schedule with Ctrl+3 → finish with Ctrl+4.<br>
+                🚧 If prospect objects, press F1, F2, or F3 for perfect rebuttals.<br>
+                ✔️ Sidebar buttons have more detailed confirmation scripts.<br><br>
+                <em>Texas Top Roofers — "like the top of your home"</em>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // COMPLETE SCRIPT DATABASE (same rich content)
+    // --------------------------------------------------------------
+    const scripts = {
+        intro: `📞 <strong>INTRO & ROOF AGE CHECK</strong><br><br>
+<strong>Hey Name!</strong> Thank you for returning the call…<br><br>
+This is <strong>Omar</strong> with <strong>(Texas Top Roofers)</strong>. We're reaching out earlier because we are going to be near <strong>(street name)</strong> this week and……. I just wanted to know if your rooftop was <strong>9 years old</strong> like most of the area or if it was much older than that?<br><br>
+<strong>Ok and have you had the roof looked at within a year or two?</strong><br><br>
+🔹 <em>If yes:</em> "Ok were they able to notice anything unusual like leaks, stains or shingles missing?"<br><br>
+📌 <strong>If asked "Where are you calling from?":</strong> Respond: <em>(State Top Roofers)…(like the top of your home)</em>`,
+
+        freeInspection: `🛠️ <strong>FREE COURTESY INSPECTION</strong><br><br>
+So what we do is quite simple, since we are already working on a couple of homes in the area….<br><br>
+We are doing a <strong>Free Courtesy Inspection</strong> (<em>meaning there is no cost to the visit</em>). We do a full inspection, we take pictures and videos to report what we find so that you can know the condition of your roof and how much life expectancy it has and then we move on to the next home.<br><br>
+<strong>You do mention your roof is at least (age) years old?</strong><br>
+Ok and that's a shingles roof right?<br><br>
+So we take around <strong>30 minutes per roof</strong> and provide you with all the details towards the end in case you have any questions.`,
+
+        scheduling: `📅 <strong>SCHEDULING & TIME OPTIONS</strong><br><br>
+I'm looking at the calendar for this week and……… it seems we have availability <strong>(tomorrow)</strong> OR <strong>(Thursday)</strong>. Is it normally better for you in the morning or in the afternoons usually?<br><br>
+Ok <strong>(tomorrow Wednesday)</strong> in the <strong>(morning)</strong> I have… <em>(provide 3 different time options and have them pick)</em>. What works best for you and your spouse?<br><br>
+<strong>Ok and just to make sure I am speaking to the right person you are (full name) on (address)?</strong>`,
+
+        wrapup: `✅ <strong>WRAP-UP & INSURANCE QUESTIONS</strong><br><br>
+Awesome!! So to wrap up here you're <strong>not in contract</strong> with any roofer at the time right?<br>
+Any strict HOA rules in the area?<br><br>
+Now in case of there being any damages, are you guys looking to pursue going <strong>insurance</strong> or would you guys consider <strong>out of pocket</strong> or possibly <strong>financing</strong>?<br><br>
+🔹 <strong>If going the insurance route:</strong> "Ok so the home is insured right? Do you remember the insurance name?"<br><br>
+<strong>Cool so we will see you on (date and time). You have a great rest of your day!!!</strong> 🌟`,
+
+        checkAge: `🔍 <strong>ROOF AGE CONFIRMATION</strong><br><br>
+"Would you say your roof is at least <strong>9 years of age</strong> or is it older?"<br><br>
+🎯 Use this after initial intro or when objection arises. Most of the area has roofs around 9 years old — leads to free inspection opportunity.`,
+
+        checkDamage: `💧 <strong>LEAKS / STAINS / MISSING SHINGLES</strong><br><br>
+<em>"Ok, were they able to notice anything unusual like <strong>leaks, stains or shingles missing</strong>?"</em><br><br>
+📝 If homeowner hasn't had roof looked at within a year or two, emphasize the value of our free inspection to uncover hidden damage.`,
+
+        shinglesConfirm: `🏠 <strong>SHINGLES ROOF CONFIRMATION</strong><br><br>
+"And that's a shingles roof, right?"<br><br>
+Most homes in the area use asphalt shingles. Confirm before inspection. If it's another material (metal/tile) adjust lifespan expectation.`,
+
+        contractHOA: `📄 <strong>CONTRACT & HOA CHECKLIST</strong><br><br>
+✔️ "You're not in contract with any roofer at the time, right?"<br>
+✔️ "Any strict HOA rules in the area?"<br><br>
+⚠️ Some HOAs require approval for roofing work — important to know before inspection/insurance claim.`,
+
+        insuranceFinancing: `🏦 <strong>PAYMENT OPTIONS: INSURANCE / OUT OF POCKET / FINANCING</strong><br><br>
+<em>"In case of there being any damages, are you guys looking to pursue going insurance or would you consider out of pocket or possibly financing?"</em><br><br>
+💡 <strong>Insurance route:</strong> "Ok, so the home is insured right? Do you remember the insurance name?"<br>
+💵 <strong>Out of pocket / financing:</strong> Offer flexible solutions — many homeowners qualify for storm damage coverage.`,
+
+        objNotInterested: `🚫 <strong>OBJECTION #1: "I'm not interested / I'm not looking to replace my roof."</strong><br><br>
+<strong>✔️ ACKNOWLEDGE:</strong> "Totally understand — most homeowners aren’t thinking about their roof unless there’s a problem."<br><br>
+<strong>🎯 ADDRESS:</strong> "The reason we’re stopping by is because recent storms caused damage in this area, and many homeowners qualify through insurance without paying out of pocket. We’re just offering a free inspection so you know where you stand."<br><br>
+<strong>❓ ASK:</strong> "Would you say your roof is at least 9 years of age or is it older?"`,
+
+        objCantAfford: `💰 <strong>OBJECTION #2: "I can't afford a new roof."</strong><br><br>
+<strong>✔️ ACKNOWLEDGE:</strong> "I completely get that — a roof is a big expense."<br><br>
+<strong>🎯 ADDRESS:</strong> "That’s actually why most homeowners go through insurance. If there’s storm damage, insurance typically covers the replacement, and you’re only responsible for your deductible."<br><br>
+<strong>❓ ASK:</strong> "Would it make sense to at least check if insurance might cover it before ruling it out?"`,
+
+        objHaveRoofer: `🤝 <strong>OBJECTION #3: "I already have a roofer / I need to think about it."</strong><br><br>
+<strong>✔️ ACKNOWLEDGE:</strong> "That makes sense — you definitely want to feel comfortable with who works on your home."<br><br>
+<strong>🎯 ADDRESS:</strong> "What many homeowners do is get a second inspection just to make sure nothing was missed. Different contractors often find different levels of damage."<br><br>
+<strong>❓ ASK:</strong> "Would you be open to a second opinion so you can make the best decision?"`,
+
+        whereCalling: `📍 <strong>"WHERE ARE YOU CALLING FROM?" — RESPONSE</strong><br><br>
+<em>Respond with confidence:</em><br>
+<strong>"(State Top Roofers)… like the top of your home."</strong><br><br>
+🌞 Keep it friendly: "We're local roof experts helping neighbors with free inspections."`,
+
+        insuranceName: `📇 <strong>ASK FOR INSURANCE NAME</strong><br><br>
+<em>"Ok, so the home is insured right? Do you remember the insurance name?"</em><br><br>
+📋 Having the carrier name helps when we find storm damage — we can assist with claim process.`,
+
+        fullNameAddress: `🆔 <strong>CONFIRM FULL NAME & ADDRESS</strong><br><br>
+"Just to make sure I am speaking to the right person — you are <strong>(full name)</strong> on <strong>(address)</strong>?"<br><br>
+✅ Double-check details before scheduling the free inspection visit.`,
+
+        fullScriptReference: `📜 <strong>QUICK FULL SCRIPT OVERVIEW (MEMORY AID)</strong><br><br>
+━━━━━━━━━━━━━━━━━━━━━━━━━━<br>
+1️⃣ <strong>INTRO:</strong> 9-year-old roof? Damage? Free inspection.<br>
+2️⃣ <strong>INSPECTION:</strong> 30-min, pictures, life expectancy report.<br>
+3️⃣ <strong>SCHEDULE:</strong> Offer 2 days → AM/PM → 3 time slots → confirm name/address.<br>
+4️⃣ <strong>WRAP:</strong> No contract? HOA? Insurance vs out-of-pocket → insurance name.<br>
+5️⃣ <strong>OBJECTIONS:</strong> Not interested → storms/insurance. Can't afford → insurance covers. Have roofer → second opinion.<br><br>
+💬 <strong>Key closing:</strong> "Cool so we will see you on (date and time) — have a great day!"` 
+    };
+
+    // Get display element
+    const scriptDisplayDiv = document.getElementById('scriptText');
+    const scriptAreaPanel = document.getElementById('scriptDisplay');
+
+    function displayScript(key) {
+        if (scripts[key]) {
+            scriptDisplayDiv.innerHTML = scripts[key];
+        } else {
+            scriptDisplayDiv.innerHTML = `⚠️ Script not found. Please try another button.`;
+        }
+        // Flash effect
+        scriptAreaPanel.style.transition = 'background 0.12s';
+        scriptAreaPanel.style.backgroundColor = '#fff9ef';
+        setTimeout(() => { scriptAreaPanel.style.backgroundColor = ''; }, 200);
+    }
+
+    // ============= KEYBOARD SHORTCUT HANDLER =============
+    function handleKeyboardShortcut(e) {
+        // Ctrl + 1, Ctrl+2, Ctrl+3, Ctrl+4
+        if (e.ctrlKey && !e.shiftKey && !e.altKey) {
+            switch(e.key) {
+                case '1':
+                    e.preventDefault();
+                    displayScript('intro');
+                    break;
+                case '2':
+                    e.preventDefault();
+                    displayScript('freeInspection');
+                    break;
+                case '3':
+                    e.preventDefault();
+                    displayScript('scheduling');
+                    break;
+                case '4':
+                    e.preventDefault();
+                    displayScript('wrapup');
+                    break;
+				case 'F1':
+                    e.preventDefault();
+                    displayScript('objNotInterested');
+                    break;
+                case 'F2':
+                    e.preventDefault();
+                    displayScript('objCantAfford');
+                    break;
+                case 'F3':
+                    e.preventDefault();
+                    displayScript('objHaveRoofer');
+                    break;
+                default: break;
+            }
+        }
+        
+        
+    }
+
+    // Attach event listener for keyboard shortcuts
+    window.addEventListener('keydown', handleKeyboardShortcut);
+
+    // Attach click listeners to all buttons (navbar & sidebar)
+    document.querySelectorAll('[data-script]').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const scriptKey = button.getAttribute('data-script');
+            if (scriptKey) {
+                displayScript(scriptKey);
+            }
+        });
+    });
+
+    // Optional: show active shortcuts warning to prevent browser defaults for F1
+    window.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey && (e.key === '`' || e.key === '1' || e.key === '2' || e.key === '3' ||e.key === '4' || e.key === 'F1' ||e.key === 'F2' ||e.key === 'F3' ))) {
+            // prevent default browser help (F1) or other behaviors
+            e.preventDefault();
+        }
+    });
+    
+    console.log("Texas Top Roofers Assistant — Keyboard Shortcuts Active: Ctrl+1..4 , F1..F3");
+</script>
+</body>
+</html>

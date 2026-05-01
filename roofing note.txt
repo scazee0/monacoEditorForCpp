@@ -1,0 +1,12 @@
+category 160
+https://d1.jetdialer.com/agc/vicidial.php?relogin=YES&&VD_login=1001&VD_campaign=100&phone_login=1001x&phone_pass=LZxuC8i47esg&VD_pass=zv3FNAElgpbt
+webform
+webform 3 is the calender
+next hangup customer- is the end call
+
+
+pdt- california
+mdt- colorado,uttah,idaho, wyoming
+cdt- illinoi,texas,kansas
+edt - east coast places,virginia
+
